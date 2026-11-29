@@ -774,15 +774,15 @@ static void sub_C0034890(Voice_Data *voice_data_ptr, int32_t arg_4)
                     if (div12 <= 35) voice_data_ptr->field_24 = value2 >> (35 - div12);
                     break;
                 case 16538:
-                    if (div12 <= 33) voice_data_ptr->field_24 = ((((uint64_t)value2) << (div12 - 16)) / 3) >> 16;
+                    if (div12 <= 33) voice_data_ptr->field_24 = (uint32_t)(((((uint64_t)value2) << (div12 - 16)) / 3) >> 16);
                     break;
                 default:
-                    if (div12 <= 33) voice_data_ptr->field_24 = ((value2 >> (33 - div12)) * (uint64_t)11025) / output_frequency;
+                    if (div12 <= 33) voice_data_ptr->field_24 = (uint32_t)(((value2 >> (33 - div12)) * (uint64_t)11025) / output_frequency);
                     else if (div12 <= 51)
                     {
                         uint64_t tempval;
                         tempval = (value2 * (uint64_t)(11025u << (div12 - 33))) / output_frequency;
-                        if (tempval < voice_data_ptr->field_24) voice_data_ptr->field_24 = tempval;
+                        if (tempval < voice_data_ptr->field_24) voice_data_ptr->field_24 = (uint32_t)tempval;
                     }
                     break;
             }
@@ -2089,8 +2089,8 @@ static int32_t EMPTY_DeinitializePhase(void)
 
 static void sub_C0036A20(Voice_Data *voice_data_ptr)
 {
-    voice_data_ptr->field_34 = sub_C0036FB0(voice_data_ptr->field_6A >> 8);
-    voice_data_ptr->field_30 = sub_C0036FB0(voice_data_ptr->field_6A & 0x1F);
+    voice_data_ptr->field_34 = sub_C0036FB0((int16_t)(voice_data_ptr->field_6A >> 8));
+    voice_data_ptr->field_30 = sub_C0036FB0((int16_t)(voice_data_ptr->field_6A & 0x1F));
 }
 
 static void sub_C0036A80(Voice_Data *voice_data_ptr)

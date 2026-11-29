@@ -711,7 +711,7 @@ int main(int argc, char *argv[])
             uint32_t next_time;
             num_calls++;
 
-            next_time = ((num_calls * 256 + 128) * (uint64_t)1000) / 11025;
+            next_time = (uint32_t)(((num_calls * 256 + 128) * (uint64_t)1000) / 11025u);
             while ((remaining_events > 0) && (cur_event->time <= next_time))
             {
                 current_time = cur_event->time;
