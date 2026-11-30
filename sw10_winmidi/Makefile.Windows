@@ -1,0 +1,28 @@
+#
+# use `make NO_UNICODE=1` to compile ANSI version
+#
+all: sw10_winmidi.exe
+
+ifeq (x$(CC)y$(MSYSTEM)z, xccyCLANG64z)
+CC = clang
+else ifeq (x$(CC)y$(MSYSTEM)z, xccyCLANGARM64z)
+CC = clang
+else ifeq ($(CC), cc)
+CC = gcc
+endif
+
+DEFINES =
+ifndef NO_UNICODE
+DEFINES += -municode
+endif
+
+sw10_winmidi.exe: sw10_winmidi.c windows-wasapi.h ../VLSG/VLSG.c ../VLSG/VLSG.h
+	$(CC) -O2 -Wall $(DEFINES) -o sw10_winmidi.exe sw10_winmidi.c ../VLSG/VLSG.c -I../VLSG -lwinmm -lgdi32 -lole32 -lshell32 -luser32
+
+.PHONY: clean
+clean:
+ifdef MSYSTEM
+	rm -f sw10_winmidi.exe
+else
+	del sw10_winmidi.exe
+endif

@@ -1,0 +1,16 @@
+#
+# use `make NO_UNICODE=1` to compile ANSI version
+#
+all: sw10_winmidi.exe
+
+DEFINES = /D_WIN32_DCOM
+!IFNDEF NO_UNICODE
+DEFINES = $(DEFINES) /DUNICODE
+!ENDIF
+
+sw10_winmidi.exe: sw10_winmidi.c windows-wasapi.h ..\VLSG\VLSG.c ..\VLSG\VLSG.h
+	cl /O2 /W3 /nologo /MT $(DEFINES) /Fesw10_winmidi.exe sw10_winmidi.c ..\VLSG\VLSG.c /I..\VLSG /link winmm.lib gdi32.lib ole32.lib shell32.lib user32.lib
+
+.PHONY: clean
+clean:
+	del sw10_winmidi.exe sw10_winmidi.obj VLSG.obj
